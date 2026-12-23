@@ -58,9 +58,8 @@ class FareEngine {
       );
     }
 
-    final extraMeters = distanceMeters > rule.baseMeters
-        ? distanceMeters - rule.baseMeters
-        : 0;
+    final extraMeters =
+        distanceMeters > rule.baseMeters ? distanceMeters - rule.baseMeters : 0;
     // Round half up, in whole centavos.
     final extraCentavos = (extraMeters * rule.perKmCentavos + 500) ~/ 1000;
     final subtotal = rule.baseCentavos + extraCentavos;
