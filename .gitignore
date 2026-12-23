@@ -1,0 +1,11 @@
+.dart_tool/
+build/
+.idea/
+*.iml
+.flutter-plugins*
+local.properties
+*.keystore
+*.jks
+key.properties
+.env
+*.pmtiles
