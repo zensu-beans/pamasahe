@@ -30,7 +30,10 @@ void main() {
   group('regulated fares', () {
     test('inside the base distance costs the base fare', () {
       final e = engine.estimate(
-          mode: Mode.jeepney, distanceMeters: 3000, asOf: _asOf);
+        mode: Mode.jeepney,
+        distanceMeters: 3000,
+        asOf: _asOf,
+      );
       expect(e.lowPeso, 14);
       expect(e.isRange, isFalse);
       expect(e.lines.map((l) => l.kind), [LineKind.base]);
@@ -38,7 +41,10 @@ void main() {
 
     test('exactly the base distance has no distance line', () {
       final e = engine.estimate(
-          mode: Mode.jeepney, distanceMeters: 4000, asOf: _asOf);
+        mode: Mode.jeepney,
+        distanceMeters: 4000,
+        asOf: _asOf,
+      );
       expect(e.lowPeso, 14);
       expect(e.lines.length, 1);
     });
@@ -46,7 +52,10 @@ void main() {
     test('adds per-km past the base and rounds to the nearest peso', () {
       // 14.00 + 8.4 km x 1.75 = 28.70 -> 29
       final e = engine.estimate(
-          mode: Mode.jeepney, distanceMeters: 12400, asOf: _asOf);
+        mode: Mode.jeepney,
+        distanceMeters: 12400,
+        asOf: _asOf,
+      );
       expect(e.lowPeso, 29);
       expect(e.lines[1].kind, LineKind.distance);
       expect(e.lines[1].centavos, 1470);
@@ -81,7 +90,10 @@ void main() {
 
     test('a rule without source and date is only an estimate', () {
       final e = engine.estimate(
-          mode: Mode.jeepney, distanceMeters: 5000, asOf: _asOf);
+        mode: Mode.jeepney,
+        distanceMeters: 5000,
+        asOf: _asOf,
+      );
       expect(e.confidence, Confidence.estimate);
     });
   });
@@ -116,18 +128,20 @@ void main() {
       expect(
         e
             .estimate(
-                mode: Mode.jeepney,
-                distanceMeters: 3000,
-                asOf: DateTime(2026, 12, 31))
+              mode: Mode.jeepney,
+              distanceMeters: 3000,
+              asOf: DateTime(2026, 12, 31),
+            )
             .lowPeso,
         14,
       );
       expect(
         e
             .estimate(
-                mode: Mode.jeepney,
-                distanceMeters: 3000,
-                asOf: DateTime(2027, 1, 1))
+              mode: Mode.jeepney,
+              distanceMeters: 3000,
+              asOf: DateTime(2027, 1, 1),
+            )
             .lowPeso,
         15,
       );
@@ -135,7 +149,8 @@ void main() {
 
     test('throws when no rule exists for the mode', () {
       expect(
-        () => engine.estimate(mode: Mode.bus, distanceMeters: 1000, asOf: _asOf),
+        () =>
+            engine.estimate(mode: Mode.bus, distanceMeters: 1000, asOf: _asOf),
         throwsA(isA<NoFareRuleException>()),
       );
     });
@@ -143,7 +158,10 @@ void main() {
     test('throws when the rule is not yet in force', () {
       expect(
         () => engine.estimate(
-            mode: Mode.jeepney, distanceMeters: 1000, asOf: DateTime(2025, 12, 31)),
+          mode: Mode.jeepney,
+          distanceMeters: 1000,
+          asOf: DateTime(2025, 12, 31),
+        ),
         throwsA(isA<NoFareRuleException>()),
       );
     });
@@ -152,7 +170,8 @@ void main() {
   group('input checks', () {
     test('rejects a zero or negative distance', () {
       expect(
-        () => engine.estimate(mode: Mode.jeepney, distanceMeters: 0, asOf: _asOf),
+        () =>
+            engine.estimate(mode: Mode.jeepney, distanceMeters: 0, asOf: _asOf),
         throwsArgumentError,
       );
     });

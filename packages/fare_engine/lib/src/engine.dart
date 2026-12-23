@@ -32,7 +32,11 @@ class FareEngine {
     PassengerType passenger = PassengerType.regular,
   }) {
     if (distanceMeters <= 0) {
-      throw ArgumentError.value(distanceMeters, 'distanceMeters', 'must be > 0');
+      throw ArgumentError.value(
+        distanceMeters,
+        'distanceMeters',
+        'must be > 0',
+      );
     }
     final rule = ruleFor(mode, asOf);
 
@@ -54,8 +58,9 @@ class FareEngine {
       );
     }
 
-    final extraMeters =
-        distanceMeters > rule.baseMeters ? distanceMeters - rule.baseMeters : 0;
+    final extraMeters = distanceMeters > rule.baseMeters
+        ? distanceMeters - rule.baseMeters
+        : 0;
     // Round half up, in whole centavos.
     final extraCentavos = (extraMeters * rule.perKmCentavos + 500) ~/ 1000;
     final subtotal = rule.baseCentavos + extraCentavos;
